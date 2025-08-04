@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form with Session</title>
+  <style>
+    #sessionMessage {
+      display: none;
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>User Login Form</h2>
+
+  <form id="loginForm" onsubmit="startSession(event)">
+    <label for="username">Username:</label><br>
+    <input type="text" id="username" required><br><br>
+
+    <label for="password">Password:</label><br>
+    <input type="password" id="password" required><br><br>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p id="sessionMessage">✅ Session Started Successfully!</p>
+
+  <script>
+    function startSession(event) {
+      event.preventDefault(); // Prevent page reload
+
+      // Hide the form
+      document.getElementById("loginForm").style.display = "none";
+
+      // Show session message
+      document.getElementById("sessionMessage").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
